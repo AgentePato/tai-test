@@ -1,28 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Más de mil preguntas tipo test, supuestos prácticos y retos de código para preparar la oposición TAI.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
-  <title>TAI test</title>
-  <link rel="icon" href="img/icono-192.png">
-  <link rel="apple-touch-icon" href="img/icono-180.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/estilos.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opositoiro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a3058'/%3E%3Cpath d='M8 10l6 6-6 6M17 23h8' fill='none' stroke='%23f0d78c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+<script>try{const t=JSON.parse(localStorage.getItem('opos-tai')||'{}').tema;if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
 <body>
-  <nav class="menu" aria-label="Secciones">
-    <a href="#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>Test</a>
-    <a href="#supuestos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4M4 13h16"/></svg>Supuestos</a>
-    <a href="#retos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg>Retos</a>
-    <a href="#progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Progreso</a>
-    <a href="#mascota" class="aparte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-7.4-2.1L4 10.5l3.6 1.7C5 13 4 15 4 17c2 2.5 5 3.5 8 3.5 5 0 8-3 8-7.5-1.5 1-3 1-4-2z"/><path d="M12.5 8.3v.1"/></svg>Mascota<span id="novedades" class="punto" hidden><span class="oculto"> (novedades)</span></span></a>
+<header>
+  <div class="ancho cab">
+    <h1>Opositoiro</h1>
+    <div class="herr">
+      <button id="b-tema" type="button"></button>
+      <button id="b-copia" type="button" aria-expanded="false" aria-controls="copia">Copia de seguridad</button>
+    </div>
+  </div>
+  <nav class="ancho" aria-label="Secciones">
+    <a href="#temas">Temas</a><a href="#reales">Ejercicios reales</a><a href="#simulados">Ejercicios simulados</a><a href="#estudio">Estudio</a><a href="#estadisticas">Estadísticas</a>
   </nav>
-  <main id="vista" tabindex="-1"><p class="cargando">Cargando preguntas…</p></main>
-  <noscript><p>Esta web necesita JavaScript.</p></noscript>
-  <script type="module" src="js/app.js"></script>
+</header>
+<div id="copia" class="ancho" hidden>
+  <p>Tu progreso se guarda solo en este navegador. Descarga una copia de vez en cuando, o para pasarlo a otro dispositivo.</p>
+  <button id="b-bajar" type="button">Descargar copia</button>
+  <label class="boton" for="f-subir">Recuperar copia</label><input id="f-subir" type="file" accept=".json,application/json">
+</div>
+<p id="aviso" class="ancho" role="status"></p>
+<main id="app" class="ancho"></main>
+<noscript>Esta web necesita JavaScript.</noscript>
+<script src="js/temario.js"></script>
+<script src="js/supuestos.js"></script>
+<script src="js/reales.js"></script>
+<script src="js/simulados.js"></script>
+<script src="js/tarjetas.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
